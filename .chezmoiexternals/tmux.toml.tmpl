@@ -1,18 +1,18 @@
 {{ $supported_os := list "linux" "android" }}
 {{ $supported_arch := list "amd64" "arm64" }}
-{{ $tag := "v3.7c" }}
+{{ $tag := "v3.8a" }}
 
 # source: https://github.com/tmux/tmux-builds
 
 {{ define "amd64" }}
 	url = "https://github.com/tmux/tmux-builds/releases/download/{{ .tag }}/tmux-{{ trimPrefix "v" .tag }}-linux-x86_64.tar.gz"
-	checksum.sha512 = "1d98cb557207715f587b4dfef62061accd17db5b736a0782623dd6b751a0e1ef5aa5184703cb5272164718133f4f27c4a65a43baa761a72d742d7a2497dacc32"
+	checksum.sha512 = "a1d1331b0bc23f084b744220448cd6808da0c24355b1b14ffa352e0ceca429bb3bcc496513095b1517e09a99ac9c0a9c9f6af9061fde58eb25489cc2302efe22"
 {{ end }}
 
 # ARM 64bit also called arm64, aarch64, armv8
 {{ define "arm64" }}
 	url = "https://github.com/tmux/tmux-builds/releases/download/{{ .tag }}/tmux-{{ trimPrefix "v" .tag }}-linux-arm64.tar.gz"
-	checksum.sha512 = "088a69d67fe2da96635b68ca11fe32c3d72a7f3489555d097f49f1d79c624f5f85dbd5d959911dde16f3cbda88f7357822be6181665b89418711e03e731d9bb1"
+	checksum.sha512 = "613a729c3f5db22b7e2a285b9b15cb1f548325b5812a874d083200654624e2864136d27390b513b862eb0dcd1f294266e143cc69aa04afdc3b0a7510f9d65846"
 {{ end }}
 
 {{ define "sources" }}
