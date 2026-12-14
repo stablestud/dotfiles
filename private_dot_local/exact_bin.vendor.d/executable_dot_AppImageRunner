@@ -76,4 +76,5 @@ if ! [ -x "${appimagepath_extracted}" ]; then
 	{ echo "Error: failed to extract ${appimagepath}"; exit 1; }
 fi
 
+export APPDIR="$(dirname "${appimagepath_extracted}")"
 exec "${appimagepath_extracted}" "${@}"
