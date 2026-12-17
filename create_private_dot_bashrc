@@ -1,0 +1,35 @@
+#! /usr/bin/env bash
+#
+# This file is not managed by chezmoi and changes will not be overwritten,
+# expected default configuration of bash is mainly done in .bashrc.vendor.
+# Use this file for user specific settings
+#
+# ~/.bashrc: executed by bash(1) for non-login shells.
+# see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
+# for examples
+
+# Non-Login bash only sources .bashrc
+# Login bash only source .profile (.bash_profile and .bash_login are removed)
+# So to have a common entrypoint for both path we manually have to source ~/.bashrc.vendor
+if [ -f "${HOME}/.bashrc.vendor" ]; then
+	source "${HOME}/.bashrc.vendor"
+fi
+
+# This file is sourced by all *interactive* bash shells on startup,
+# including some apparently interactive shells such as scp and rcp
+# that can't tolerate any output. So make sure this doesn't display
+# anything or bad things will happen !
+#
+# Test for an interactive shell. There is no need to set anything
+# past this point for scp and rcp, and it's important to refrain from
+# outputting anything in those cases.
+if [[ $- != *i* ]] ; then
+	# Shell is non-interactive.  Be done now!
+	return
+fi
+
+# Content here will be sourced at the end of the bash initialization
+# to allow user to overwrite vendor/chezmoi settings
+
+# vim: filetype=bash
+
